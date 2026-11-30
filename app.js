@@ -89,12 +89,12 @@ function game(title, intro, left, right) {
 function renderScene() {
   switch (session.step) {
     case 0:
-      return '<div class="intro"><div><div class="marker">Interactive exhibition case</div>' +
-        '<h1 tabindex="-1">The room has a favourite.</h1><p class="lead">Two teammates want to hold the exhibition in the Courtyard. ' +
+      return '<div class="intro"><div><div class="marker">The leadership challenge</div>' +
+        '<h1 tabindex="-1">Everyone agrees.</h1><p class="intro-question">What are we missing?</p><p class="lead">Two teammates want to hold the exhibition in the Courtyard. ' +
         'As the team lead, you have one meeting to choose a venue. Some of the facts haven’t come up yet.</p>' +
         primary("Enter the room") + '<p class="note">About two minutes.</p></div>' +
-        '<figure class="hero"><img src="./assets/leadership-hero.png" alt="Students around a table during a team discussion" ' +
-        'width="1122" height="1402"><figcaption>Make a call, hear the team and decide what to do next.</figcaption></figure></div>';
+        '<figure class="hero"><img src="./assets/exhibition-room.jpg" alt="Students raise their hands while another teammate holds a note" ' +
+        'width="1380" height="920"></figure></div>';
     case 1:
       return game("Where would you start?", "Choose a tentative venue using what the team knows right now.", "",
         options("first", venues) + primary("Keep this as my first choice", session.first !== null));

@@ -31,7 +31,7 @@ Then open http://127.0.0.1:4173/.
 - `index.html` — page structure.
 - `styles.css` — responsive layout and visual styles.
 - `app.js` — the case, branching dialogue and decision feedback.
-- `assets/leadership-hero.png` — original generated illustration used in the experience.
+- `assets/exhibition-room.jpg` — the poster artwork, exported for the mobile experience.
 - `assets/preview.png` — screenshot of the actual desktop layout.
 
 ## Content and attribution
