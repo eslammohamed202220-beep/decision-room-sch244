@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+  --ink: #251735;
+  --plum: #37224b;
+  --accent: #694584;
+  --muted: #62526e;
+  --paper: #f5eff8;
+  --panel: #fffcff;
+  --lavender: #e9dcf2;
+  --line: #d6c7e0;
+  font: 17px/1.55 "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+a { color: inherit; }
+.masthead, .footer, main { width: min(1152px, calc(100% - 80px)); margin-inline: auto; }
+.masthead, .footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .78rem; }
+.masthead { min-height: 71px; border-bottom: 1px solid var(--line); }
+.wordmark { font: bold 1.1rem Georgia, serif; color: var(--ink); text-decoration: none; }
+.footer { margin-top: auto; min-height: 65px; border-top: 1px solid var(--line); }
+main { padding-block: clamp(31px, 6vw, 80px); }
+h1, .profile-name { font-family: Georgia, serif; letter-spacing: -.052em; line-height: 1.02; margin: 0; }
+h1 { font-size: clamp(2.5rem, 5vw, 5.15rem); }
+h2 { font: bold 1.35rem/1.15 Georgia, serif; margin: 0 0 .5rem; }
+p { margin: 0; }
+.lead { color: var(--muted); margin: 1.1rem 0 1.4rem; max-width: 44ch; }
+.intro, .game, .result { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 90px); align-items: start; }
+.intro { align-items: center; }
+.hero { margin: 0; background: var(--lavender); border-radius: 12px; overflow: hidden; }
+.hero img { display: block; width: 100%; height: auto; }
+.hero figcaption { padding: .8rem 1rem; color: var(--muted); font-size: .79rem; border-top: 1px solid var(--line); }
+.marker { display: flex; align-items: center; gap: .55rem; margin-bottom: .8rem; color: var(--accent); font-weight: 700; font-size: .8rem; }
+.marker::before { content: ""; display: block; width: 21px; border-top: 2px solid currentColor; }
+.button { display: inline-block; min-height: 46px; padding: .68rem 1.12rem; border: 1px solid transparent; border-radius: 6px; background: var(--plum); color: white; font-weight: 700; cursor: pointer; text-decoration: none; }
+.button:hover { background: #503466; }
+.button:disabled { opacity: .49; cursor: default; }
+.note { font-size: .81rem; color: var(--muted); margin-top: .85rem; }
+.game h1, .result h1 { font-size: clamp(2.1rem, 4vw, 4.15rem); }
+.game-panel { padding-top: .18rem; }
+.progress { height: 4px; background: var(--line); border-radius: 3px; margin-bottom: 1.25rem; }
+.progress span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.options { display: grid; gap: 8px; margin-bottom: 1.05rem; }
+.option { display: block; width: 100%; text-align: left; padding: .8rem .94rem; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 7px; cursor: pointer; }
+.option:hover { border-color: var(--accent); }
+.option[aria-pressed="true"] { border-color: var(--accent); background: var(--lavender); box-shadow: inset 4px 0 var(--accent); }
+.option strong, .option small { display: block; }
+.option small { color: var(--muted); margin-top: 2px; font-size: .85rem; }
+.record { border-left: 2px solid var(--accent); padding: .1rem 0 .1rem .85rem; color: var(--muted); font-size: .9rem; margin: 1rem 0 0; }
+.record strong { display: block; color: var(--ink); margin-bottom: .2rem; }
+.clue { border: 1px solid var(--line); border-radius: 7px; background: var(--panel); overflow: clip; margin: 0 0 8px; }
+.clue button { padding: .78rem .9rem; background: transparent; border: 0; color: var(--ink); cursor: pointer; width: 100%; text-align: left; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+.clue button:focus-visible { outline-offset: -4px; }
+.clue button span { color: var(--accent); font-weight: 600; font-size: .8rem; }
+.clue p { padding: 0 .9rem .85rem; color: var(--muted); }
+.clue:has([aria-expanded="true"]) { background: var(--lavender); }
+.reveal-note { margin: .7rem 0 .85rem; color: var(--muted); font-size: .85rem; }
+.field-title { font-weight: 700; margin-bottom: .55rem; }
+.profile { background: var(--plum); color: white; padding: clamp(20px, 4vw, 36px); border-radius: 9px; margin-top: 1.3rem; }
+.profile-name { font-size: clamp(1.95rem, 4vw, 3.2rem); margin-bottom: .8rem; }
+.profile p + p { margin-top: .65rem; }
+.result-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1.15rem; margin-bottom: .8rem; }
+.result-card p { color: var(--muted); }
+.decisions { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; padding: .75rem 0 0; }
+.decisions div { padding-top: .55rem; border-top: 1px solid var(--line); font-weight: 700; }
+.decisions small { display: block; font-weight: 400; color: var(--muted); }
+.venue-checks { background: var(--paper); border-radius: 5px; margin: .85rem 0; padding: .25rem .7rem; }
+.venue-checks div { display: grid; grid-template-columns: 1fr 2fr; gap: .6rem; font-size: .85rem; padding: .33rem 0; }
+.venue-checks div + div { border-top: 1px solid var(--line); }
+.venue-checks dt { font-weight: 600; }
+.venue-checks dd { margin: 0; color: var(--muted); }
+.result-actions { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .intro, .game, .result { grid-template-columns: 1fr; gap: 24px; }
+  .masthead, .footer, main { width: calc(100% - 36px); }
+  .masthead { min-height: 56px; }
+  main { padding-block: 26px 38px; }
+  .course { display: none; }
+  .hero { display: grid; grid-template-columns: minmax(98px, 32%) 1fr; align-items: center; }
+  .hero figcaption { border-top: 0; padding: .65rem .85rem; }
+  .footer { min-height: 57px; }
+  .game-panel { padding-top: 0; }
+  .lead { margin: .8rem 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clue p:not([hidden]) { animation: appear 180ms ease-out; }
+  @keyframes appear { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}

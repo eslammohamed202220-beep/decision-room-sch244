@@ -10,9 +10,9 @@ An interactive two-minute leadership scenario for the SCH244 Leadership & Profes
 
 1. Choose a venue with limited information.
 2. Choose how to lead a time-pressured team discussion.
-3. Hear three facts held by different teammates.
-4. Revisit the venue decision.
-5. Receive a scenario-based leadership decision profile with a strength and a suggested next move.
+3. See how the team responds to that approach and reveal three facts held by different teammates.
+4. Choose a final venue and select the reason you would give the team.
+5. Compare your decisions, check your final venue against the evidence and get a practical next move.
 
 The activity illustrates how groupthink and one-way communication can hide useful information. The profile is a reflection on one scenario, not a psychological assessment or personality diagnosis.
 
@@ -28,7 +28,9 @@ Then open http://127.0.0.1:4173/.
 
 ## Files
 
-- `index.html` — accessible, responsive experience; all CSS and JavaScript are inline.
+- `index.html` — page structure.
+- `styles.css` — responsive layout and visual styles.
+- `app.js` — the case, branching dialogue and decision feedback.
 - `assets/leadership-hero.png` — original generated illustration used in the experience.
 - `assets/preview.png` — screenshot of the actual desktop layout.
 

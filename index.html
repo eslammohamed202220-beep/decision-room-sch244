@@ -3,139 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9dcf5">
+  <meta name="theme-color" content="#f5eff8">
+  <meta name="description" content="You have one meeting to choose a venue. See what your choices reveal about how you lead a team decision.">
   <link rel="icon" href="data:,">
-  <meta name="description" content="The Decision Room: a two-minute interactive leadership challenge about groupthink and shared information.">
-  <title>The Decision Room · SCH244</title>
-  <style>
-    :root{--ink:#241b32;--muted:#62576c;--lav:#e9dcf5;--lav2:#d6baf0;--plum:#6b4a8c;--paper:#f9f5fc;--white:#fff;--line:#d8cbe2;--good:#47695a}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;min-height:100vh}
-    button{font:inherit}button:focus-visible{outline:3px solid #7e4bad;outline-offset:4px}
-    .shell{max-width:1480px;min-height:100vh;margin:auto;display:grid;grid-template-columns:minmax(300px,43%) 1fr}
-    .visual{position:relative;overflow:hidden;background:#d7c2e9;min-height:100vh}
-    .visual img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92)}
-    .visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,20,42,.66),transparent 43%)}
-    .visual-caption{position:absolute;left:clamp(24px,5vw,72px);right:32px;bottom:46px;z-index:1;color:#fff}
-    .visual-caption span{display:block;font-size:.75rem;letter-spacing:.2em;font-weight:700;margin-bottom:14px}
-    .visual-caption p{font:italic clamp(1.5rem,2.8vw,2.8rem)/1.17 Georgia,serif;max-width:420px;margin:0}
-    .content{display:flex;flex-direction:column;padding:36px clamp(26px,5.3vw,78px) 38px;min-height:100vh}
-    .topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px}
-    .brand{display:flex;align-items:center;gap:11px;font-size:.79rem;font-weight:800;letter-spacing:.1em}
-    .mark{width:22px;height:22px;border-radius:50%;background:var(--plum);box-shadow:10px 0 0 var(--lav2);margin-right:10px}
-    .lang{border:1px solid var(--line);border-radius:999px;background:var(--white);padding:9px 16px;color:var(--ink);cursor:pointer;font-weight:700}
-    .stage{flex:1;display:flex;align-items:center;padding:50px 0 30px}
-    .stage-inner{width:100%;max-width:760px;animation:enter .4s ease both}
-    @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-    .index{font-size:.75rem;color:var(--plum);font-weight:800;letter-spacing:.16em;margin:0 0 20px}
-    h1,h2{font-family:Georgia,serif;letter-spacing:-.045em;margin:0;font-weight:700}
-    h1{font-size:clamp(3.4rem,6.5vw,7rem);line-height:.96;max-width:790px}
-    h2{font-size:clamp(2.5rem,4.4vw,4.7rem);line-height:1.02;max-width:760px}
-    .lead{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.65;color:var(--muted);max-width:690px;margin:28px 0}
-    .intro-note,.insight{border-left:4px solid var(--plum);padding:13px 20px;background:#eee4f5;color:var(--ink);font-size:1rem;line-height:1.5;margin:28px 0 36px;max-width:680px}
-    .button{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:16px 27px;cursor:pointer;font-weight:750;display:inline-flex;gap:24px;align-items:center;justify-content:center;min-height:56px;transition:transform .2s,background .2s}
-    .button:hover{transform:translateY(-2px);background:#4d3567}.button:disabled{opacity:.4;cursor:not-allowed;transform:none}.button .arrow{font-size:1.35rem;line-height:1}
-    .choice-grid{display:grid;gap:12px;margin:32px 0}
-    .choice{width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:19px 22px;cursor:pointer;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;transition:border-color .2s,transform .2s,background .2s}
-    .choice:hover{transform:translateX(3px);border-color:var(--plum)}.choice.selected{background:#eadcf5;border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
-    .choice-letter{font:700 2rem Georgia,serif;color:var(--plum)}.choice strong{display:block;font-size:1.08rem;margin-bottom:4px}.choice small{display:block;font-size:.9rem;line-height:1.4;color:var(--muted)}
-    .clue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}
-    .clue{min-height:220px;border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,transform .2s}
-    .clue:hover{transform:translateY(-3px)}.clue.open{background:#eadcf5;border-color:var(--plum);cursor:default}.clue .avatar{width:40px;height:40px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:800}.clue strong{font-size:1.05rem}.clue p{color:var(--muted);line-height:1.45;margin:8px 0 0}.clue .tap{font-size:.78rem;color:var(--plum);font-weight:800}
-    .progress{display:flex;gap:7px;align-items:center;margin-bottom:28px}.progress i{display:block;width:32px;height:5px;border-radius:10px;background:var(--line)}.progress i.active{background:var(--plum)}
-    .profile{margin:28px 0 20px;background:var(--ink);color:#fff;border-radius:20px;padding:25px 28px}.profile span{display:block;color:#d9c2e9;font-size:.78rem;letter-spacing:.13em;font-weight:800;margin-bottom:8px}.profile strong{font:700 clamp(1.9rem,3vw,2.8rem) Georgia,serif}.profile p{color:#f0e7f5;line-height:1.5;margin:14px 0 0}.profile b{color:#fff}
-    .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0 28px}.result-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px}.result-card.final{background:#e8d9f5;border-color:var(--plum)}.result-card span{display:block;color:var(--muted);font-size:.8rem;font-weight:800;margin-bottom:10px}.result-card strong{font:700 1.65rem Georgia,serif}
-    .result-card p{line-height:1.45;color:var(--muted);margin:8px 0 0}.verdict{font-size:1.05rem;line-height:1.55;border-top:1px solid var(--line);padding-top:22px;margin:10px 0 28px}
-    .mini-link{display:inline-block;margin-left:22px;border:0;background:none;color:var(--plum);font-weight:750;cursor:pointer;padding:14px 0}
-    .footer{display:flex;justify-content:space-between;gap:20px;color:#7c7083;font-size:.78rem;border-top:1px solid var(--line);padding-top:18px;line-height:1.4}
-    [dir="rtl"] .choice{text-align:right}[dir="rtl"] .clue{text-align:right}[dir="rtl"] .intro-note,[dir="rtl"] .insight{border-left:0;border-right:4px solid var(--plum)}[dir="rtl"] .mini-link{margin-left:0;margin-right:22px}[dir="rtl"] .visual-caption p{font-family:"Segoe UI",Arial,sans-serif;font-style:normal;font-weight:700}
-    @media(max-width:900px){.shell{display:block}.visual{height:250px;min-height:0}.visual img{object-position:center 43%}.visual-caption{bottom:18px;left:24px}.visual-caption p{font-size:1.35rem}.content{min-height:calc(100vh - 250px);padding:22px 24px 24px}.stage{padding:35px 0}.clue-grid{grid-template-columns:1fr}.clue{min-height:140px}.footer{flex-wrap:wrap}}
-    @media(max-width:480px){.visual{height:190px}.content{min-height:calc(100vh - 190px)}h1{font-size:3.2rem}h2{font-size:2.4rem}.lead{font-size:1rem;margin:20px 0}.result-grid{grid-template-columns:1fr}.choice{grid-template-columns:40px 1fr;padding:15px}.footer{font-size:.72rem}.mini-link{display:block;margin:13px 0 0;padding:6px 0}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-  </style>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+  <title>The Decision Room | SCH244</title>
 </head>
 <body>
-  <main class="shell">
-    <aside class="visual" aria-label="Students collaborating around a table">
-      <img src="./assets/leadership-hero.png" alt="Six students collaborating around a table">
-      <div class="visual-caption"><span>SCH244 / LEADERSHIP &amp; PROFESSIONALISM</span><p id="imageCaption">The best decision might be the one no one has heard yet.</p></div>
-    </aside>
-    <section class="content">
-      <header class="topbar"><div class="brand"><span class="mark" aria-hidden="true"></span>THE DECISION ROOM</div><span class="brand">SCH244</span></header>
-      <div class="stage"><div id="app" class="stage-inner" aria-live="polite"></div></div>
-      <footer class="footer"><span id="footerText">A 90-second leadership challenge · GER Exhibition</span><span id="footerSource">Based on SCH244 lectures 7 &amp; 8</span></footer>
-    </section>
-  </main>
-  <script>
-    const copy={
-      en:{
-        imageCaption:"The best decision might be the one no one has heard yet.",
-        footer:"A 2-minute leadership challenge · GER Exhibition",source:"Based on SCH244 lectures 7 & 8",
-        startLabel:"01 / THE CHALLENGE",title:"You are the leader. Now what?",intro:"Your six-person team is choosing a venue for a campus exhibition. Two teammates are certain the courtyard is the obvious choice. The deadline is close, and you need to decide.",
-        note:"Some team members have information nobody has asked for yet.",start:"Enter the decision room",
-        firstLabel:"02 / FIRST VOTE",firstTitle:"Make your first call.",firstLead:"With only these headline facts, where would you hold the exhibition?",
-        aTitle:"The Courtyard",aDesc:"Open, spacious, easy to notice.",
-        bTitle:"The Studio",bDesc:"Familiar, cheap, and indoors.",
-        cTitle:"The Main Hall",cDesc:"Indoor venue with a setup fee.",
-        lock:"Lock in this choice",
-        approachLabel:"03 / YOUR LEADERSHIP MOVE",approachTitle:"How do you lead the room?",approachLead:"A quieter teammate looks ready to speak, but the group is impatient. What do you do next?",
-        approachOptions:[
-          {title:"Decide quickly",desc:"Keep momentum and announce your preferred venue."},
-          {title:"Take a show of hands",desc:"Let the majority settle the choice."},
-          {title:"Ask for missing facts",desc:"Invite each teammate to share one risk or clue."}
-        ],
-        approachNext:"Lead the discussion",
-        hearLabel:"04 / HEAR THE TEAM",hearTitle:"Three voices. Three missing facts.",
-        hearLead:"Tap each teammate to hear what they know. A leader creates space for information to surface.",
-        tap:"Tap to hear",heard:"Heard",clues:[
-          {name:"Nour · Attendance",initial:"N",text:"120 people registered. The Studio only holds 45."},
-          {name:"Mina · Logistics",initial:"M",text:"Rain is forecast. The Courtyard has no shelter."},
-          {name:"Salma · Budget",initial:"S",text:"The Main Hall fits the budget and has accessible entry."}
-        ],
-        continue:"Decide with the full picture",secondLabel:"05 / SECOND VOTE",secondTitle:"Would you change your call?",
-        secondLead:"Now that every voice has been heard, choose the venue you can defend with evidence.",
-        final:"See your profile",resultLabel:"06 / YOUR DECISION PROFILE",resultTitle:"What did your choices reveal?",
-        profileLabel:"YOUR LEADERSHIP MOVE IN THIS SCENARIO",
-        profileNames:["The Fast Mover","The Consensus Builder","The Evidence Seeker"],
-        profileStrengths:["You protect momentum when time is short.","You make participation visible and keep the group engaged.","You surface facts that a quick vote can miss."],
-        profileNext:["Before committing, timebox one question: what important fact is missing?","Ask for reasons before taking a vote, so agreement follows evidence.","Set a clear decision time after hearing the team, so the group can act."],
-        strengthLabel:"Strength:",nextLabel:"Next move:",notTest:"This is a scenario-based reflection, not a personality diagnosis.",
-        yourFirst:"YOUR FIRST CHOICE",yourFinal:"YOUR FINAL CHOICE",
-        verdictGood:"The Main Hall meets the attendance, weather, budget, and access needs. The key move was asking for information before committing.",
-        verdictOther:"The missing facts point to the Main Hall: it fits 120 guests, stays dry, and is within budget. Try the challenge again and notice which fact changes your reasoning.",
-        insightChanged:"You changed your decision after hearing the team. That's the leadership move this challenge is designed to reveal.",
-        insightSame:"Your choice stayed the same. The important question is whether you can explain it using all the team's information.",
-        lesson:"Groupthink happens when pressure to agree suppresses doubts. A leader can interrupt it by inviting every voice, asking for evidence, and making disagreement safe.",
-        again:"Try again",poster:"Back to the poster",choiceNames:["Courtyard","Studio","Main Hall"]
-      },
-
-    };
-    const state={step:"intro",first:null,second:null,approach:null,heard:new Set(),selected:null};
-    const app=document.getElementById("app");
-    function t(){return copy.en}
-    function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-    function progress(n){return '<div class="progress" aria-label="Step '+n+' of 6">'+[1,2,3,4,5,6].map((x)=>'<i class="'+(x<=n?'active':'')+'"></i>').join("")+'</div>'}
-    function btn(label,id,disabled=false){return '<button class="button" id="'+id+'" type="button"'+(disabled?" disabled":"")+'><span>'+escapeHtml(label)+'</span><span class="arrow" aria-hidden="true">↗</span></button>'}
-    function optionCards(){const d=t();return '<div class="choice-grid">'+["a","b","c"].map((key,i)=>'<button class="choice '+(state.selected===i?"selected":"")+'" data-choice="'+i+'" type="button" aria-pressed="'+(state.selected===i)+'"><span class="choice-letter">'+key.toUpperCase()+'</span><span><strong>'+escapeHtml(d[key+"Title"])+'</strong><small>'+escapeHtml(d[key+"Desc"])+'</small></span></button>').join("")+'</div>'}
-    function approachCards(){const d=t();return '<div class="choice-grid">'+d.approachOptions.map((o,i)=>'<button class="choice '+(state.selected===i?"selected":"")+'" data-choice="'+i+'" type="button" aria-pressed="'+(state.selected===i)+'"><span class="choice-letter">0'+(i+1)+'</span><span><strong>'+escapeHtml(o.title)+'</strong><small>'+escapeHtml(o.desc)+'</small></span></button>').join("")+'</div>'}
-    function setStep(step){state.step=step;state.selected=null;render();window.scrollTo({top:0,behavior:"smooth"})}
-    function render(){
-      const d=t();
-      document.getElementById("imageCaption").textContent=d.imageCaption;
-      document.getElementById("footerText").textContent=d.footer;document.getElementById("footerSource").textContent=d.source;
-      let html="";
-      if(state.step==="intro")html=progress(1)+'<p class="index">'+d.startLabel+'</p><h1>'+d.title+'</h1><p class="lead">'+d.intro+'</p><div class="intro-note">'+d.note+'</div>'+btn(d.start,"start");
-      if(state.step==="vote1")html=progress(2)+'<p class="index">'+d.firstLabel+'</p><h2>'+d.firstTitle+'</h2><p class="lead">'+d.firstLead+'</p>'+optionCards()+btn(d.lock,"lock",state.selected===null);
-      if(state.step==="approach")html=progress(3)+'<p class="index">'+d.approachLabel+'</p><h2>'+d.approachTitle+'</h2><p class="lead">'+d.approachLead+'</p>'+approachCards()+btn(d.approachNext,"approachNext",state.selected===null);
-      if(state.step==="reveal")html=progress(4)+'<p class="index">'+d.hearLabel+'</p><h2>'+d.hearTitle+'</h2><p class="lead">'+d.hearLead+'</p><div class="clue-grid">'+d.clues.map((c,i)=>'<button class="clue '+(state.heard.has(i)?"open":"")+'" data-clue="'+i+'" type="button" aria-expanded="'+state.heard.has(i)+'"><span class="avatar">'+c.initial+'</span><span><strong>'+escapeHtml(c.name)+'</strong><p>'+(state.heard.has(i)?escapeHtml(c.text):"••••••••••••")+'</p></span><span class="tap">'+(state.heard.has(i)?d.heard:d.tap)+'</span></button>').join("")+'</div>'+btn(d.continue,"continue",state.heard.size<3);
-      if(state.step==="vote2")html=progress(5)+'<p class="index">'+d.secondLabel+'</p><h2>'+d.secondTitle+'</h2><p class="lead">'+d.secondLead+'</p>'+optionCards()+btn(d.final,"finish",state.selected===null);
-      if(state.step==="result"){const good=state.second===2;html=progress(6)+'<p class="index">'+d.resultLabel+'</p><h2>'+d.resultTitle+'</h2><div class="profile"><span>'+d.profileLabel+'</span><strong>'+d.profileNames[state.approach]+'</strong><p><b>'+d.strengthLabel+'</b> '+d.profileStrengths[state.approach]+'<br><b>'+d.nextLabel+'</b> '+d.profileNext[state.approach]+'</p></div><div class="result-grid"><div class="result-card"><span>'+d.yourFirst+'</span><strong>'+d.choiceNames[state.first]+'</strong></div><div class="result-card final"><span>'+d.yourFinal+'</span><strong>'+d.choiceNames[state.second]+'</strong></div></div><p class="verdict">'+(good?d.verdictGood:d.verdictOther)+'</p><div class="insight">'+(state.first===state.second?d.insightSame:d.insightChanged)+'<br><br>'+d.lesson+'</div><p class="lead">'+d.notTest+'</p>'+btn(d.again,"again")}
-      app.innerHTML=html;
-      app.querySelectorAll("[data-choice]").forEach(el=>el.addEventListener("click",()=>{state.selected=Number(el.dataset.choice);app.querySelectorAll("[data-choice]").forEach(x=>{x.classList.toggle("selected",x===el);x.setAttribute("aria-pressed",x===el?"true":"false")});const action=app.querySelector("#lock,#approachNext,#finish");if(action)action.disabled=false}));
-      app.querySelectorAll("[data-clue]").forEach(el=>el.addEventListener("click",()=>{state.heard.add(Number(el.dataset.clue));render()}));
-      const handlers={start:()=>setStep("vote1"),lock:()=>{state.first=state.selected;setStep("approach")},approachNext:()=>{state.approach=state.selected;setStep("reveal")},continue:()=>setStep("vote2"),finish:()=>{state.second=state.selected;setStep("result")},again:()=>{state.first=null;state.second=null;state.approach=null;state.heard=new Set();setStep("intro")}};
-      for(const [id,handler] of Object.entries(handlers)){const el=document.getElementById(id);if(el)el.addEventListener("click",handler)}
-    }
-    render();
-  </script>
+  <header class="masthead">
+    <a href="./" class="wordmark">The Decision Room</a>
+    <span>SCH244 <span class="course">/ Leadership &amp; Professionalism</span></span>
+  </header>
+  <main id="room"></main>
+  <noscript>Enable JavaScript to try the exhibition case.</noscript>
+  <footer class="footer">GER Exhibition <span>Communication &amp; Group Dynamics</span></footer>
 </body>
 </html>
